@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProShop - Premium Marketplace</title>
+
+<style>
+:root{
+  --primary:#131921;
+  --secondary:#232f3e;
+  --accent:#ff9900;
+  --light:#f3f3f3;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:var(--light);}
+
+/* HEADER */
+.header{
+  background:var(--primary);
+  color:white;
+  display:flex;
+  align-items:center;
+  padding:12px 40px;
+  gap:30px;
+}
+.logo{
+  font-size:26px;
+  font-weight:bold;
+  color:var(--accent);
+}
+.search-container{
+  flex:1;
+  position:relative;
+}
+.search-container input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:4px;
+}
+.search-suggestions{
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  background:white;
+  color:black;
+  border-radius:0 0 4px 4px;
+  display:none;
+  max-height:200px;
+  overflow-y:auto;
+}
+.search-suggestions div{
+  padding:8px;
+  cursor:pointer;
+}
+.search-suggestions div:hover{
+  background:#eee;
+}
+.cart{
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* NAVBAR */
+.navbar{
+  background:var(--secondary);
+  color:white;
+  padding:10px 40px;
+  display:flex;
+  gap:25px;
+}
+.nav-item{
+  position:relative;
+  cursor:pointer;
+}
+.dropdown{
+  position:absolute;
+  top:30px;
+  background:white;
+  color:black;
+  padding:10px;
+  display:none;
+  min-width:150px;
+}
+.nav-item:hover .dropdown{display:block;}
+
+/* HERO */
+.hero{
+  height:350px;
+  position:relative;
+  overflow:hidden;
+}
+.hero img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+  position:absolute;
+  transition:opacity 1s;
+}
+.hero-controls{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:10px;
+}
+.hero-controls span{
+  width:12px;height:12px;border-radius:50%;
+  background:white;cursor:pointer;
+}
+
+/* MAIN LAYOUT */
+.main{
+  display:flex;
+  padding:30px 40px;
+  gap:20px;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;
+  background:white;
+  padding:15px;
+  border-radius:6px;
+}
+.sidebar h3{margin-bottom:10px;}
+.sidebar div{
+  padding:6px;
+  cursor:pointer;
+}
+.sidebar div:hover{
+  color:var(--accent);
+}
+
+/* PRODUCTS */
+.products{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.product{
+  background:white;
+  padding:15px;
+  border-radius:6px;
+  transition:.3s;
+  position:relative;
+}
+.product:hover{
+  transform:translateY(-5px);
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+.product img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.price{color:#b12704;font-weight:bold;}
+.rating{color:#ffa41c;}
+.add-btn{
+  margin-top:10px;
+  padding:8px 12px;
+  background:#ffd814;
+  border:none;
+  cursor:pointer;
+}
+
+/* DEALS */
+.deals{
+  padding:30px 40px;
+}
+.deals h2{margin-bottom:15px;}
+.deal-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.deal-item{
+  background:white;
+  padding:10px;
+  text-align:center;
+  border-radius:6px;
+}
+
+/* FOOTER */
+.footer{
+  background:var(--primary);
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">ProShop</div>
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <div class="search-suggestions" id="suggestions"></div>
+  </div>
+  <div class="cart">Cart (<span id="cartCount">0</span>)</div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-item">Electronics
+    <div class="dropdown">
+      <div>Laptops</div>
+      <div>Phones</div>
+      <div>Cameras</div>
+    </div>
+  </div>
+  <div class="nav-item">Fashion
+    <div class="dropdown">
+      <div>Shoes</div>
+      <div>Clothing</div>
+      <div>Accessories</div>
+    </div>
+  </div>
+  <div class="nav-item">Home</div>
+  <div class="nav-item">Deals</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=1600" class="slide">
+  <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=1600" class="slide" style="opacity:0">
+  <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600" class="slide" style="opacity:0">
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="sidebar">
+    <h3>Categories</h3>
+    <div onclick="filterCategory('All')">All</div>
+    <div onclick="filterCategory('Electronics')">Electronics</div>
+    <div onclick="filterCategory('Fashion')">Fashion</div>
+    <div onclick="filterCategory('Home')">Home</div>
+  </div>
+
+  <div class="products" id="productList"></div>
+</div>
+
+<!-- DEALS -->
+<div class="deals">
+  <h2>🔥 Today's Deals</h2>
+  <div class="deal-grid" id="dealGrid"></div>
+</div>
+
+<div class="footer">© 2026 ProShop Marketplace</div>
+
+<script>
+const products = [
+  {name:"Gaming Laptop",price:999,category:"Electronics",rating:5,img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500"},
+  {name:"Smartphone",price:699,category:"Electronics",rating:4,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"},
+  {name:"DSLR Camera",price:450,category:"Electronics",rating:5,img:"https://images.unsplash.com/photo-1519183071298-a2962be96bfa?w=500"},
+  {name:"Running Shoes",price:89,category:"Fashion",rating:4,img:"https://images.unsplash.com/photo-1528701800489-20be3c8c6b3f?w=500"},
+  {name:"Leather Jacket",price:199,category:"Fashion",rating:5,img:"https://images.unsplash.com/photo-1520975916090-3105956dac38?w=500"},
+  {name:"Coffee Maker",price:59,category:"Home",rating:4,img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500"}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+document.getElementById("cartCount").innerText = cart.length;
+
+const productList = document.getElementById("productList");
+const suggestions = document.getElementById("suggestions");
+
+function renderProducts(list){
+  productList.innerHTML="";
+  list.forEach(p=>{
+    const div=document.createElement("div");
+    div.className="product";
+    div.innerHTML=`
+      <img src="${p.img}">
+      <h3>${p.name}</h3>
+      <div class="rating">${"★".repeat(p.rating)}</div>
+      <div class="price">$${p.price}</div>
+      <button class="add-btn">Add to Cart</button>
+    `;
+    div.querySelector("button").onclick=()=>{
+      cart.push(p);
+      localStorage.setItem("cart",JSON.stringify(cart));
+      document.getElementById("cartCount").innerText=cart.length;
+    };
+    productList.appendChild(div);
+  });
+}
+
+renderProducts(products);
+
+/* CATEGORY FILTER */
+function filterCategory(cat){
+  if(cat==="All") renderProducts(products);
+  else renderProducts(products.filter(p=>p.category===cat));
+}
+
+/* SEARCH */
+const searchInput=document.getElementById("searchInput");
+searchInput.addEventListener("input",()=>{
+  const val=searchInput.value.toLowerCase();
+  if(!val){suggestions.style.display="none";return;}
+  const filtered=products.filter(p=>p.name.toLowerCase().includes(val));
+  suggestions.innerHTML="";
+  filtered.forEach(p=>{
+    const div=document.createElement("div");
+    div.innerText=p.name;
+    div.onclick=()=>{
+      searchInput.value=p.name;
+      suggestions.style.display="none";
+      renderProducts([p]);
+    };
+    suggestions.appendChild(div);
+  });
+  suggestions.style.display="block";
+});
+
+/* HERO SLIDER */
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+  slides[index].style.opacity=0;
+  index=(index+1)%slides.length;
+  slides[index].style.opacity=1;
+},4000);
+
+/* DEALS SECTION */
+const dealGrid=document.getElementById("dealGrid");
+products.slice(0,4).forEach(p=>{
+  dealGrid.innerHTML+=`
+    <div class="deal-item">
+      <img src="${p.img}" style="width:100%;height:120px;object-fit:cover">
+      <p>${p.name}</p>
+      <strong>$${p.price}</strong>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
